@@ -24,14 +24,14 @@ verify_prerequisites() {
   # Check npm login status
   if ! npm whoami --registry "$NPM_REGISTRY" &> /dev/null; then
     echo "Error! You are not logged in to npm."
-    echo "Please run 'npm login' and try again."
+    echo "Please run 'npm login --registry $NPM_REGISTRY' and try again."
     exit 1
   fi
   
   # Check yarn login status
   if ! yarn login --silent --registry "$NPM_REGISTRY" &> /dev/null; then
     echo "Error! You are not logged in to yarn."
-    echo "Please run 'yarn login' and try again."
+    echo "Please run 'yarn login --registry $NPM_REGISTRY' and try again."
     exit 1
   fi
   
