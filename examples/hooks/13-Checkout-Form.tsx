@@ -52,11 +52,7 @@ const App = () => {
 
   const handleSubmit: SubmitEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
-    setStripePromise(
-      loadStripe(pk, {
-        betas: ['custom_checkout_habanero_1'],
-      })
-    );
+    setStripePromise(loadStripe(pk));
   };
 
   const handleThemeChange: ChangeEventHandler<HTMLSelectElement> = (e) => {
@@ -71,8 +67,6 @@ const App = () => {
     setStripePromise(null);
     setClientSecret(null);
   };
-
-  console.log(stripePromise, clientSecret);
 
   return (
     <>
